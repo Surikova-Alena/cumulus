@@ -1,0 +1,50 @@
+{
+  "task": "detection",
+  "classes": [
+    "person",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "airplane",
+    "bus",
+    "train",
+    "truck",
+    "boat"
+  ],
+  "results": {
+    "yolov8n": {
+      "map": 0.4086,
+      "map50": 0.5779,
+      "precision": 0.686,
+      "recall": 0.5343,
+      "inference_ms": 10.54,
+      "size_mb": 6.2
+    },
+    "rtdetr": {
+      "map": 0.5375,
+      "map50": 0.7117,
+      "precision": 0.7494,
+      "recall": 0.6561,
+      "inference_ms": 45.31,
+      "size_mb": 66.3
+    },
+    "ssd": {
+      "map": 0.2464,
+      "map50": 0.4601,
+      "precision": null,
+      "recall": 0.3705,
+      "inference_ms": 24.9,
+      "size_mb": 104.6
+    }
+  }
+}

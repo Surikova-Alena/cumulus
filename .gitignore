@@ -1,0 +1,22 @@
+﻿# Python
+__pycache__/
+*.pyc
+venv/
+.env
+
+# Node / сборка
+node_modules/
+dist/
+
+# База данных
+*.db
+
+# Загрузки
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Веса моделей
+backend/models/*.pt
+backend/models/*.pth
+backend/trained/*.pt
+backend/trained_det/*.pt

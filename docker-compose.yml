@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: cumulus
+      POSTGRES_PASSWORD: cumulus
+      POSTGRES_DB: cumulus
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cumulus"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    image: cumulus-backend
+    environment:
+      DATABASE_URL: postgresql+asyncpg://cumulus:cumulus@db:5432/cumulus
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8088:8000"          # для отладки/curl; фронт ходит по внутренней сети
+    volumes:
+      - ./backend/uploads:/app/uploads
+      - ./backend/models:/app/models
+      - ./backend/trained:/app/trained
+      - ./backend/trained_det:/app/trained_det
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API: ""          # относительные пути, nginx проксирует /api
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"            # открываем приложение тут
+
+volumes:
+  pgdata:
